@@ -1,21 +1,29 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.js";
 
+export const protect = async (req, res, next) => {
+  try {
+    let token;
 
-export const protect = async (req,res,next) => {
-   const token = req.headers.authorization;
-   if (!token) {
-    return res.json({success: false, message:"Not Authorised"})
-   } 
-   try {
-    const userId = jwt.decode(token, process.env.JWT_SECRET)
-
-    if (!userId) {
-        return res.json({success: false, message:"Not Authorised"})
+    if (req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+      token = req.headers.authorization.split(" ")[1];
     }
-    req.user = await User.findById(userId).select("-password")
-    next()
-   } catch (error) {
-    res.json({success: false, message:"Not Authorised"})
-   }
-}
+
+    if (!token) {
+      return res.status(401).json({ success: false, message: "Not Authorised" });
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    req.user = await User.findById(decoded.id).select("-password");
+
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: "Not Authorised" });
+    }
+
+    next();
+  } catch (error) {
+    console.log("JWT ERROR:", error.message);
+    return res.status(401).json({ success: false, message: "Not Authorised" });
+  }
+};

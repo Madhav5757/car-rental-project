@@ -6,17 +6,17 @@ import {easeOut, motion} from "motion/react"
 const Testimonial = () => {
 
     const testimonials = [
-        { name: "Emma Rodriguez", 
+        { name: "Madhav Patidar", 
             location: "Barcelona, Spain", 
             image: assets.testimonial_image_1, 
             testimonial: "I've rented cars from various coompanies, but the experience with CarRental was exceptional" 
         },
-        { name: "John Bonnes", 
+        { name: "Mayank Verma", 
             location: "Newyork, USA", 
             image: assets.testimonial_image_2, 
             testimonial: "Car rental made my trip so much easier. The car was delivered right to my door, an the customer service was fantastic!" 
         },
-        { name: "I Show Speed", 
+        { name: "Brajesh Kamle", 
             location: "Sydney Australia", 
             image: assets.testimonial_image_1, 
             testimonial: "I highly reccommend CarRental! Their fleet is amazing and I always feel like i'm getting the best deals with excellent services." 

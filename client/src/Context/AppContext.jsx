@@ -67,7 +67,7 @@ export const AppProvider = ({ children }) => {
     //Use Effect to fetch user data when token is available
     useEffect(()=>{
         if (token) {
-            axios.defaults.headers.common['Authorization'] = `${token}`
+     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`
             fetchUser()
         }
     },[token])

@@ -209,11 +209,11 @@ const Addcar = () => {
             className="px-3 py-2 mt-1 border border-borderColor rounded-md outline-none"
           >
             <option value="">Select a location</option>
-            <option value="Ruiru">Ruiru</option>
-            <option value="Thika">Thika</option>
-            <option value="Nairobi">Nairobi</option>
-            <option value="Kahawa Sukari">Kahawa Sukari</option>
-            <option value="Kahawa Wendani">Kahawa Wendani</option>
+            <option value="Ruiru">Indore</option>
+            <option value="Thika">Delhi</option>
+            <option value="Nairobi">Mumbai</option>
+            <option value="Kahawa Sukari">Banglore</option>
+            <option value="Kahawa Wendani">Pune</option>
           </select>
         </div>
 
